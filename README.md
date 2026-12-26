@@ -245,7 +245,7 @@ runner = "python -m pytest -x --tb=short"
 
 - **KB Auto-Sync** - Automatically commits and pushes KB files after edits
   - Triggers on: Write, Edit operations
-  - Paths synced: `*/platro-kb/*`, `*/kb/*`
+  - Paths synced: `*/platro-kb/*` only — the retired repository. Platro's `kb/` is committed on its task's branch
   - Strategy: commit → pull --rebase → push
   - Errors are non-blocking (won't interrupt your workflow)
 

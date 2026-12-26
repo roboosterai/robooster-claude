@@ -27,11 +27,12 @@ Execute phases in order. Use `AskUserQuestion` for all user interaction.
    a. **Auto-detect from working directory:** Check the current working directory path:
       - If the CWD directory name is `platro` → set `{PLATRO_ROOT}` = CWD
       - Else if the CWD parent directory name is `platro` → set `{PLATRO_ROOT}` = parent of CWD
+      - Else if the CWD is inside `platro/.ak/worktrees/<KEY>/` → set `{PLATRO_ROOT}` = that `<KEY>` directory
 
    b. **If `{PLATRO_ROOT}` was resolved** → auto-set project to **Platro**:
       - `{PROJECT}` = Platro
-      - `{KB_ROOT}` = `{PLATRO_ROOT}/platro-kb`
-      - `{GITHUB_REPO}` = `https://github.com/roboosterai/platro-kb`
+      - `{KB_ROOT}` = `{PLATRO_ROOT}/kb`
+      - `{GITHUB_REPO}` = `https://github.com/roboosterai/platro`
 
    c. **If not auto-detected** → determine using AskUserQuestion:
 
@@ -41,15 +42,26 @@ Execute phases in order. Use `AskUserQuestion` for all user interaction.
 
       | Option           | Description                                              |
       |------------------|----------------------------------------------------------|
-      | **Platro**       | Platro payment platform — provide the path to `platro-kb/` |
+      | **Platro**       | Platro payment platform — provide the path to `platro/` |
       | **General/Root** | Cross-project or general work — saves to root `kb/`      |
 
       Set variables based on selection:
 
       | Project      | `{KB_ROOT}`         | `{GITHUB_REPO}`                            |
       |--------------|---------------------|--------------------------------------------|
-      | Platro       | `platro/platro-kb`  | `https://github.com/roboosterai/platro-kb` |
+      | Platro       | `platro/kb`         | `https://github.com/roboosterai/platro`    |
       | General/Root | `kb`                | `~`                                        |
+
+   **Platro's `{KB_ROOT}` is written through `ak kb`, never by path.** `platro/kb/` is an `ak` knowledge base; for
+   Platro this replaces every `{KB_ROOT}/<type>/YYYYMMDD-…` location, `mkdir` and Write of a new document below:
+   - a brainstorm, concept, research report or investigation —
+     `ak kb create <brainstorms|concepts|research|investigations> <slug> --title "…" --description "…"`;
+   - a specification, plan, handoff or bug belongs to a task under `kb/tasks/PL-<n>-<slug>/` — `ak kb task create`,
+     then `ak kb task spec <ID>` / `ak kb task handoff <ID> --title "…"`; an execution plan is the task's `plan.md`;
+   - fill in the file the command names, keeping the frontmatter it wrote (no `type`, `status`, `author`, `linear: ~`);
+   - look documents up with `ak kb list <space>` and `ak kb task list`;
+   - write in the task's worktree (`ak task vcs workdir --repo platro <ID>`), never in the main checkout; nothing is
+     pushed automatically. `ak kb fix plan` must report nothing. `platro/CLAUDE.md` has the details.
 
 3. **Confirm to user:**
 

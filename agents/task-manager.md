@@ -117,9 +117,9 @@ All task descriptions follow this structure:
 When creating/updating Linear tasks with document references:
 
 1. **Receive context from calling skill:**
-   - `{kb_identifier}` — e.g., "platro-kb" or "root"
-   - `{github_repo}` — e.g., "https://github.com/roboosterai/platro-kb" or "~"
-   - `{documents}` — list of (type, relative_path) pairs
+   - `{kb_identifier}` — e.g., "platro" or "root"
+   - `{github_repo}` — e.g., "https://github.com/roboosterai/platro" or "~"
+   - `{documents}` — list of (type, relative_path) pairs, each path from the repository's root (`kb/…` for Platro)
 
 2. **Build References section:**
 
@@ -156,10 +156,10 @@ When reading a Linear task to extract document references:
 ```markdown
 ## References
 
-**KB:** platro-kb
+**KB:** platro
 
-- **Concept:** [concepts/20260121-concept-ledger.md](https://github.com/roboosterai/platro-kb/blob/main/concepts/20260121-concept-ledger.md)
-- **PRD:** [requirements/20260121-requirements-ledger.md](https://github.com/roboosterai/platro-kb/blob/main/requirements/20260121-requirements-ledger.md)
+- **Concept:** [kb/concepts/2026.02/2026.02.09-wire-service.md](https://github.com/roboosterai/platro/blob/main/kb/concepts/2026.02/2026.02.09-wire-service.md)
+- **Spec:** [kb/tasks/PL-21-wire-service/spec.md](https://github.com/roboosterai/platro/blob/main/kb/tasks/PL-21-wire-service/spec.md)
 ```
 
 **For Root KB:**
