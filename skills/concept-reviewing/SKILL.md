@@ -43,7 +43,7 @@ Execute phases in order. Use `AskUserQuestion` for all user interaction.
 
    | Path contains      | `{PROJECT}` |
    |---------------------|-------------|
-   | `platro/platro-kb`  | Platro      |
+   | `platro/kb`, `platro/.ak/worktrees/` | Platro |
    | `kb/`               | General     |
 
    No AskUserQuestion needed — the file already exists, so the project is implied.
@@ -293,22 +293,22 @@ Present verification results:
 
 ```
 /concept-reviewing Resolve the open question about currency derivation
-  --file= @platro/platro-kb/concepts/20260208-concept-allocation-service.md
+  --file= @platro/kb/concepts/2026.02/2026.02.08-allocation-service.md
 ```
 
 ```
 /concept-reviewing Challenge the runtime modes architecture — is the 3-mode split justified?
-  --file= @platro/platro-kb/concepts/20260208-concept-allocation-service.md
+  --file= @platro/kb/concepts/2026.02/2026.02.08-allocation-service.md
 ```
 
 ```
 /concept-reviewing Clean up cross-references in the integration testing section
-  --file= @platro/platro-kb/concepts/20260208-concept-allocation-service.md
+  --file= @platro/kb/concepts/2026.02/2026.02.08-allocation-service.md
 ```
 
 ```
 /concept-reviewing Expand the CLI scripts section with error handling details
-  --file= @platro/platro-kb/concepts/20260208-concept-allocation-service.md
+  --file= @platro/kb/concepts/2026.02/2026.02.08-allocation-service.md
 ```
 
 ```

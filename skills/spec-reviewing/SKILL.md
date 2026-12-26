@@ -44,7 +44,7 @@ Execute phases in order. Use `AskUserQuestion` for all user interaction.
 
    | Path contains      | `{PROJECT}` |
    |---------------------|-------------|
-   | `platro/platro-kb`  | Platro      |
+   | `platro/kb`, `platro/.ak/worktrees/` | Platro |
    | `kb/`               | General     |
 
    No AskUserQuestion needed — the file already exists, so the project is implied.
@@ -326,32 +326,32 @@ Present verification results:
 
 ```
 /spec-reviewing Refine Task 5 ACs to be more specific about nullable PspCode handling
-  --file= @platro/platro-kb/specs/20260209-spec-wire-service.md
+  --file= @platro/kb/tasks/PL-21-wire-service/spec.md
 ```
 
 ```
 /spec-reviewing Merge Tasks 4 and 5 — they're tightly coupled and should be one task
-  --file= @platro/platro-kb/specs/20260209-spec-wire-service.md
+  --file= @platro/kb/tasks/PL-21-wire-service/spec.md
 ```
 
 ```
 /spec-reviewing Challenge the testing strategy — should Task 4 have a unit test?
-  --file= @platro/platro-kb/specs/20260209-spec-wire-service.md
+  --file= @platro/kb/tasks/PL-21-wire-service/spec.md
 ```
 
 ```
 /spec-reviewing Verify §8 Implementation Reference matches the actual codebase patterns
-  --file= @platro/platro-kb/specs/20260209-spec-wire-service.md
+  --file= @platro/kb/tasks/PL-21-wire-service/spec.md
 ```
 
 ```
 /spec-reviewing Reorder tasks so cleanup happens before the collector rewrite
-  --file= @platro/platro-kb/specs/20260209-spec-wire-service.md
+  --file= @platro/kb/tasks/PL-21-wire-service/spec.md
 ```
 
 ```
 /spec-reviewing Add implementation notes for Task 3 — reference AllocationController as template
-  --file= @platro/platro-kb/specs/20260209-spec-wire-service.md
+  --file= @platro/kb/tasks/PL-21-wire-service/spec.md
 ```
 
 ```

@@ -911,14 +911,14 @@ After collecting all data (logs + any DB queries), present a concise summary:
 
    | Option | Description |
    |--------|-------------|
-   | **Yes — save to KB** | Save as markdown file to `platro/platro-kb/investigations/` |
+   | **Yes — save to KB** | Save to Platro's `kb/`, space `investigations` |
    | **No — done** | End the session |
 
 3. **If saving:**
 
-   **Filename:** `YYYYMMDD-investigation-{type}-{entity_id}.md`
-
-   **Location:** `platro/platro-kb/investigations/`
+   **File:** the one `ak kb create investigations {type}-{entity_id} --title "…" --description "…"` writes, run in a
+   worktree of the `platro` repository (`platro/CLAUDE.md`, "Worktrees and tasks"). Keep its frontmatter; the
+   template's `type`, `status`, `author` and `linear` keys are not used there.
 
    **File content — use this template:**
 

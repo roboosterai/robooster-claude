@@ -54,7 +54,7 @@ When a bug is rediscovered, the new context is valuable. Append a new Discovery 
 
 | Field | Required | Description |
 |-------|----------|-------------|
-| `kb_root` | Yes | Path to the KB root directory (e.g., `platro/platro-kb`) |
+| `kb_root` | Yes | Path to the KB root directory (e.g., `platro/kb`) |
 | `description` | Yes | Description of the bug |
 | `repository` | No | Repository name where the bug lives (e.g., `platro-services`, `platro-hs-backend`) |
 | `location` | No | File path and line number (e.g., `src/Services/Foo.cs:42`) |
@@ -63,6 +63,15 @@ When a bug is rediscovered, the new context is valuable. Append a new Discovery 
 | `additional_context` | No | Extra details (reviewer focus, confidence, suggested fix) |
 
 ---
+
+## Platro: bugs are tasks
+
+When `{kb_root}` holds a `tasks/` directory it is an `ak` knowledge base, and this replaces the file steps below:
+
+- duplicates: `ak kb task list --json` and a grep over `{kb_root}/tasks/*/`; a match gets a dated entry in its `task.md`;
+- a new bug: `ak kb task create <slug> --type bug --status backlog --title "…" --description "…"`, then the template's
+  sections into the `task.md` it names, under the frontmatter it wrote;
+- return that path. There is no `{kb_root}/bugs/` — do not create it.
 
 ## Process
 
@@ -103,7 +112,7 @@ When a bug is rediscovered, the new context is valuable. Append a new Discovery 
 
 ## Constraints
 
-- **Bugs directory only** — Only write to `{kb_root}/bugs/`
+- **Bugs only** — Only write to `{kb_root}/bugs/`, or to the bug's own task in an `ak` knowledge base
 - **No severity assessment** — Never assign severity, priority, or impact
 - **No code modification** — Never modify source code files
 - **Duplicate check mandatory** — Always check before creating
